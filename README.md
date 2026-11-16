@@ -15,6 +15,8 @@ The following sections explain how to download Q-BioLiP and install different do
     - `conda install -c bioconda usalign`
 5. Install obabel:
     - `conda install conda-forge::openbabel`
+6. Install MMSeqs2:
+   - From their [Github Page](https://github.com/soedinglab/mmseqs2)
 
 ## Quick replication of paper's results
 The quick replication doesn't require to install all Vina and ML-based docking tools but only to compute metrics from already generated outputs. For a complete replication with full output generation please refer to "Complete pipeline".
@@ -23,7 +25,7 @@ The quick replication doesn't require to install all Vina and ML-based docking t
 The database include complexes computed by different docking tools as well as a minimalist version of Q-BioLiP pre-processed dataset.
 
 #### 1. Download
-Download the [zip file](https://tubcloud.tu-berlin.de/s/KF9i7qEwEaGx6gS) and extract the content into database folder.
+Download the [zip file](10.5281/zenodo.24283408) and extract the content into database folder.
 
 #### 2. Compute metrics
 Run `src/results/combine.py`
