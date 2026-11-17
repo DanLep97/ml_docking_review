@@ -25,7 +25,7 @@ The quick replication doesn't require to install all Vina and ML-based docking t
 The database include complexes computed by different docking tools as well as a minimalist version of Q-BioLiP pre-processed dataset.
 
 #### 1. Download
-Download the [zip file](10.5281/zenodo.24283408) and extract the content into database folder.
+Download the [zip file](https://doi.org/10.5281/zenodo.24283408) and extract the content into database folder.
 
 #### 2. Compute metrics
 Run `src/results/combine.py`
