@@ -1,14 +1,10 @@
 #!/bin/bash
-rm -r ../../databases/alphafold3/multi_chain_outputs/*
-rm -r ../../databases/alphafold3/output_test/*
-
-python combine_unique_sequence.py
 
 docker run -it -e JAX_TRACEBACK_FILTERING=off \
-    --volume /home/daniil/Desktop/Ph.D/ThesisRepo/databases/alphafold3/multi_chain_outputs/:/root/af_input/ \
-    --volume /home/daniil/Desktop/Ph.D/ThesisRepo/databases/alphafold3/output_test:/root/af_output \
-    --volume /home/daniil/Desktop/Ph.D/ThesisRepo/databases/alphafold3/databases:/root/public_databases \
-    --volume /home/daniil/Desktop/Ph.D/ThesisRepo/databases/alphafold3/models:/root/models \
+    --volume /home/daniil/Desktop/Ph.D/ml_docking_review/databases/alphafold3/inputs_test/:/root/af_input/ \
+    --volume /home/daniil/Desktop/Ph.D/ml_docking_review/databases/alphafold3/outputs_test:/root/af_output \
+    --volume /home/daniil/Desktop/Ph.D/ml_docking_review/databases/alphafold3/models:/root/models \
+    --volume /archives/af3/databases:/root/public_databases \
     --gpus all \
     alphafold3 \
     python -u run_alphafold.py \

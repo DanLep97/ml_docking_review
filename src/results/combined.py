@@ -131,4 +131,4 @@ if __name__ == "__main__":
             "Vina": vina_rmsd,
             "Boltz-2": boltz_rmsd
         }
-    }, "../../databases/results/posebusters_all_df.pt")
+    }, "../../databases/results/posebusters_all_df_stiched.pt")

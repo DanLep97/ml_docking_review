@@ -941,14 +941,20 @@ def align_structures(
         return
     # the chain naming is the same between predictions and receptor files
     if not with_matrix:
-        usalign_command_code = subprocess.run(
-            f"usalign {to_align_path} {gt_rec_path} -m prot -mm 0 -o {aligned_path.replace('.pdb','')} -chain1 {most_interacting_chain} -chain2 {most_interacting_chain}",
-        shell=True, check=True)
+        try:
+            usalign_command_code = subprocess.run(
+                f"USalign {to_align_path} {gt_rec_path} -m prot -mm 0 -o {aligned_path.replace('.pdb','')} -chain1 {most_interacting_chain} -chain2 {most_interacting_chain}",
+            shell=True, check=True)
+        except:
+            return
     else:
-        matrix_path = "/".join(to_align_path.split("/")[:-1]) + "/matrix.txt"
-        usalign_command_code = subprocess.run(
-            f"usalign {to_align_path} {gt_rec_path} -m prot -mm 0 -o {aligned_path.replace('.pdb','')} -chain1 {most_interacting_chain} -chain2 {most_interacting_chain} -m {matrix_path}",
-        shell=True, check=True)
+        try:
+            matrix_path = "/".join(to_align_path.split("/")[:-1]) + "/matrix.txt"
+            usalign_command_code = subprocess.run(
+                f"USalign {to_align_path} {gt_rec_path} -m prot -mm 0 -o {aligned_path.replace('.pdb','')} -chain1 {most_interacting_chain} -chain2 {most_interacting_chain} -m {matrix_path}",
+            shell=True, check=True)
+        except:
+            return
     return 1
 
 if __name__ == "__main__":

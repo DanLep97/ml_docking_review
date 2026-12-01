@@ -17,7 +17,7 @@ def pdb_to_ccd_mmcif(pdb_file, output_cif, comp_id="UNL"):
         raise ValueError("RDKit failed to parse PDB file")
 
     # Sanitize and assign properties
-    Chem.SanitizeMol(mol)
+    # Chem.SanitizeMol(mol)
     AllChem.ComputeGasteigerCharges(mol)  # For partial charges (optional)
     
     # ===== (1) Singular Fields =====
